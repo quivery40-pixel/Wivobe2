@@ -1,0 +1,93 @@
+# Análisis y Corrección del Sistema de Mensajería
+
+## Objetivo Principal
+Analizar y corregir el sistema de mensajería de la aplicación, eliminando el cifrado end-to-end (E2E) y manteniendo solo el cifrado en base de datos.
+
+## Tareas Específicas
+
+### 1. Análisis del Sistema Actual
+- Identifica todos los archivos relacionados con la mensajería (controladores, modelos, servicios, componentes frontend)
+- Mapea el flujo completo de envío y recepción de mensajes
+- Detecta cualquier implementación de cifrado E2E actual
+- Revisa la configuración de WebSockets o sistema de tiempo real utilizado
+- Identifica problemas en la comunicación entre cliente y servidor
+
+### 2. Eliminación del Cifrado E2E
+- Localiza y elimina toda la lógica de cifrado/descifrado en el cliente
+- Remueve librerías de criptografía del frontend (crypto-js, tweetnacl, etc.)
+- Elimina el intercambio de claves públicas entre usuarios
+- Simplifica el modelo de datos eliminando campos relacionados con claves públicas
+
+### 3. Implementación de Cifrado Solo en Base de Datos
+- Configura cifrado a nivel de base de datos para la tabla/colección de mensajes
+- Si usas MongoDB: implementa cifrado de campo con MongoDB encryption
+- Si usas PostgreSQL/MySQL: implementa cifrado con AES_ENCRYPT o pgcrypto
+- Asegura que el cifrado/descifrado ocurra solo en el servidor
+- Los mensajes deben guardarse cifrados pero procesarse en texto plano en el servidor
+
+### 4. Corrección del Sistema de Mensajería
+- Corrige cualquier error en el envío de mensajes
+- Asegura que los mensajes se entreguen correctamente en tiempo real
+- Implementa manejo adecuado de errores y reintentos
+- Verifica que las notificaciones funcionen correctamente
+- Corrige problemas de sincronización entre dispositivos
+
+### 5. Optimizaciones
+- Implementa paginación eficiente para historial de mensajes
+- Añade indicadores de "escribiendo..." si no existen
+- Implementa confirmaciones de lectura/entrega
+- Optimiza las consultas a base de datos
+
+### 6. Testing y Validación
+- Prueba el envío de mensajes entre usuarios
+- Verifica que los mensajes se guarden cifrados en la BD
+- Confirma que el descifrado ocurre correctamente al recuperar mensajes
+- Prueba escenarios de error y recuperación
+
+## Requisitos Técnicos
+- Los mensajes deben viajar en texto plano entre cliente y servidor (usar HTTPS)
+- El cifrado debe aplicarse SOLO al guardar en base de datos
+- El descifrado debe ocurrir SOLO al leer desde base de datos
+- Mantener la seguridad mediante HTTPS y autenticación robusta
+- El servidor debe ser el único con acceso a las claves de cifrado
+
+## Entregables
+1. Código corregido y funcional del sistema de mensajería
+2. Documentación de los cambios realizados
+3. Explicación del nuevo flujo de mensajes
+4. Configuración de cifrado en base de datos implementada
+
+## Notas Importantes
+- NO uses cifrado E2E (los mensajes deben ser legibles en el servidor)
+- Prioriza la funcionalidad y simplicidad sobre la complejidad criptográfica
+- Asegura que HTTPS esté configurado para proteger la transmisión
+- Documenta dónde y cómo se realiza el cifrado en BD
+```
+
+**Consejos adicionales para usar este prompt:**
+
+1. **Contexto adicional**: Si tienes tecnologías específicas, añade al inicio:
+```
+   Stack técnico:
+   - Backend: Node.js/Express (o tu framework)
+   - Frontend: React/Vue/Angular
+   - Base de datos: MongoDB/PostgreSQL/MySQL
+   - Tiempo real: Socket.io/WebSockets
+```
+
+2. **Si hay errores específicos**, agrégalos:
+```
+   Errores conocidos:
+   - Los mensajes no se envían correctamente
+   - Error en consola: [copia el error]
+   - Los mensajes no aparecen en tiempo real
+```
+
+3. **Para mejor resultado**: Puedes pedirle primero que analice:
+```
+   Primero, analiza el código actual y dame un reporte de:
+   - Qué está fallando
+   - Dónde está el cifrado E2E
+   - Qué cambios propones
+   
+   Luego espera mi confirmación antes de hacer cambios.

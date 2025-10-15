@@ -1,0 +1,76 @@
+Instrucciones de Modificación (Sección por Sección):
+1. Sección Principal (Hero Section)
+
+La primera impresión es clave. El titular actual es demasiado genérico. Reemplázalo con un mensaje más potente que hable directamente del beneficio principal.
+
+Acción: Localiza el <h1> y el párrafo de subtítulo en la sección principal.
+
+Reemplaza el contenido actual con el siguiente:
+
+H1 (Titular): Tu propiedad, rentable y sin preocupaciones.
+Subtítulo (párrafo): Conectamos tu inmueble con inversores de confianza que asumen la reforma, la gestión y te garantizan un ingreso mensual fijo. Descubre el potencial oculto de tu propiedad.
+2. Barra de Confianza (Nueva Sección)
+
+Necesitamos generar confianza desde el primer momento. Justo debajo de la sección principal (Hero), antes de "Sobre Wivobe", crea una nueva sección.
+
+Acción: Crea una nueva <section> o <div> con una clase como trust-bar.
+Contenido a incluir (puedes usar logos o texto):
++5.000 usuarios activos
++200 Proyectos completados con éxito
+100% de propietarios satisfechos
+Colaboradores: [Logo de Idealista], [Logo de Fotocasa], [Logo de un banco conocido] (Usa placeholders si no tienes los logos reales aún).
+3. Sección "¿Cómo Funciona?" (Reescritura)
+
+Esta sección es vital, pero el texto actual es muy simple. Vamos a reescribirlo para que sea un proceso claro y enfocado en los beneficios, usando un formato de pasos (1, 2, 3).
+
+Acción: Localiza la sección "¿Cómo Funciona Wivobe?" y reemplaza los títulos y las listas de beneficios.
+Nuevo Título de la Sección: Transforma tu propiedad en 3 simples pasos
+Contenido para "Para Propietarios":
+Título: Gana más, sin esfuerzo
+Paso 1: Publica tu propiedad gratis. Describe tu inmueble en menos de 5 minutos. Nuestro sistema te guiará.
+Paso 2: Recibe ofertas de inversores verificados. Analiza propuestas que incluyen la reforma y un plan de rentabilidad claro, sin coste para ti.
+Paso 3: Firma el contrato y empieza a cobrar. Formaliza el acuerdo con seguridad jurídica y recibe tu primer ingreso. Nosotros nos encargamos del resto.
+Contenido para "Para Inversores":
+Título: Invierte de forma inteligente
+Paso 1: Encuentra oportunidades únicas. Filtra propiedades con alto potencial de revalorización, analizadas por nuestro equipo.
+Paso 2: Presenta tu proyecto de reforma y subarriendo. Utiliza nuestras calculadoras de ROI y análisis de mercado para crear una oferta ganadora.
+Paso 3: Gestiona tu inversión y maximiza beneficios. Cierra el acuerdo, gestiona la reforma y el subarriendo desde nuestra plataforma segura.
+4. Casos de Éxito / Testimonios (Nueva Sección)
+
+La prueba social es la herramienta de venta más poderosa. Vamos a añadir testimonios reales y cuantificables.
+
+Acción: Crea una nueva sección <section class="testimonials"> después de "¿Cómo Funciona?".
+
+Título de la Sección: Historias de éxito que inspiran
+
+Contenido (Crea 2 tarjetas de testimonio):
+
+Testimonio 1 (Propietaria):
+
+Imagen: Placeholder para una foto de una persona sonriente.
+Cita: "Tenía un piso antiguo heredado que solo me daba gastos. Con Wivobe, en menos de un mes encontré un inversor que lo reformó por completo y ahora recibo un alquiler un 40% superior al de mercado, sin mover un dedo. ¡Es increíble!"
+Autor: Lucía G. - Propietaria en Madrid
+Métrica Clave: +40% de ingresos pasivos
+Testimonio 2 (Inversor):
+
+Imagen: Placeholder para foto de un profesional.
+Cita: "Wivobe ha cambiado mi forma de invertir. Antes perdía meses buscando y analizando propiedades. Ahora accedo a un flujo constante de proyectos verificados con todo el análisis de rentabilidad ya hecho. Mi último proyecto ha superado el 15% de ROI."
+Autor: Javier M. - Inversor Inmobiliario
+Métrica Clave: ROI: 15.2% en el primer año
+5. Sección "Sobre Wivobe" (Reescritura)
+
+El texto actual es demasiado corporativo. Vamos a darle un enfoque más cercano y centrado en la misión.
+
+Acción: Localiza la sección "Sobre Wivobe" y reemplaza el texto del párrafo.
+Nuevo Contenido:
+Nacimos de una frustración: el mercado inmobiliario español está lleno de potencial desaprovechado. Propiedades vacías y propietarios agobiados por un lado; inversores buscando oportunidades rentables por otro. Wivobe es el puente. Usamos la tecnología no solo para conectar a estas dos partes, sino para crear un ecosistema donde todos ganan. Creemos en un modelo más justo, transparente y eficiente que revaloriza cada metro cuadrado y genera riqueza de forma sostenible.
+6. Llamada a la Acción Final (CTA)
+
+Hagamos que el último mensaje sea inspirador y directo.
+
+Acción: Localiza la sección "Empieza tu journey inmobiliario hoy".
+Reemplaza el Título (H2) con: ¿Listo para dar el siguiente paso?
+Reemplaza el subtítulo (párrafo) con: Únete a una comunidad que está redefiniendo la inversión y la rentabilidad inmobiliaria en España. Elige tu camino y empieza a ganar.
+Asegúrate de que los botones "Soy Propietario" y "Soy Inversor" sean grandes, claros y llamativos.
+Resumen para la IA:
+Procede a implementar estos cambios de contenido en el archivo de la landing page. Reemplaza los textos existentes en las secciones indicadas y crea las nuevas secciones de "Barra de Confianza" y "Testimonios" con la estructura y contenido proporcionados. El objetivo es una página más persuasiva, creíble y fácil de entender para el usuario final.

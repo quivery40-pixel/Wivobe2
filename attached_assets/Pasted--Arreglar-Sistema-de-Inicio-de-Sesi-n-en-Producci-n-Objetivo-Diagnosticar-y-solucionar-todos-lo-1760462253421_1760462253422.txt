@@ -1,0 +1,33 @@
+# Arreglar Sistema de Inicio de Sesión en Producción
+
+## Objetivo
+Diagnosticar y solucionar todos los problemas de autenticación en el entorno de producción para que los usuarios puedan iniciar sesión correctamente.
+
+## Análisis Requerido
+Analiza completamente el sistema de autenticación actual identificando: el método usado (JWT/Sessions/OAuth), toda la configuración de producción (variables de entorno, CORS, cookies, dominios), los middlewares de autenticación, controladores de login/registro, manejo de tokens, configuración de cookies (secure, httpOnly, sameSite, domain), problemas con HTTPS y certificados SSL, y cualquier error en logs o consola del navegador.
+
+## Problemas Comunes a Verificar y Corregir
+Variables de entorno faltantes o diferentes entre desarrollo y producción (JWT_SECRET, SESSION_SECRET, DATABASE_URL, FRONTEND_URL, BACKEND_URL), configuración incorrecta de CORS especialmente el origin y credentials true, cookies sin el flag secure en true para HTTPS, problemas con sameSite en cookies entre dominios, dominios mal configurados en cookies si usas subdominios, headers de Authorization no llegando correctamente, tokens expirando demasiado rápido o no refrescándose, bcrypt con demasiados rounds causando timeouts en producción, redirecciones post-login incorrectas, rutas protegidas no verificando tokens correctamente, problemas de zona horaria en expiración de tokens, base de datos no conectada o con credenciales incorrectas en producción.
+
+## Correcciones a Implementar
+Asegura que todas las variables de entorno críticas estén configuradas en producción con los valores correctos. Configura CORS permitiendo explícitamente el dominio frontend con credentials true. Si usas cookies configúralas con httpOnly true, secure true en producción, sameSite apropiado según tu arquitectura (lax si frontend y backend están en mismo dominio, none si están en dominios diferentes), y domain correcto si usas subdominios. Verifica que los tokens JWT se generen y validen correctamente con el mismo SECRET en toda la aplicación. Implementa manejo robusto de errores con logs detallados que muestren exactamente por qué falla el login. Asegura que las rutas protegidas verifiquen correctamente la autenticación y devuelvan 401 cuando corresponde. Si usas refresh tokens verifica que funcionen correctamente. Optimiza bcrypt a 10-12 rounds para evitar timeouts. Implementa rate limiting básico para prevenir ataques de fuerza bruta.
+
+## Testing Obligatorio
+Prueba registro de nuevo usuario, login con credenciales correctas, login con credenciales incorrectas mostrando error apropiado, persistencia de sesión al refrescar página, acceso a rutas protegidas estando autenticado, rechazo de rutas protegidas sin autenticación, logout funcional, comportamiento con token expirado, y funcionamiento en múltiples tabs o dispositivos.
+
+## Entregables
+Proporciona un reporte conciso de todos los problemas encontrados con su causa raíz, el código completo corregido de todos los archivos relacionados con autenticación, una lista clara de todas las variables de entorno que deben configurarse en producción con ejemplos de valores (sin exponer secretos reales), instrucciones paso a paso para deployment, y un checklist final de verificación antes de considerar el problema resuelto.
+
+## Stack Técnico Actual
+Backend: [especifica tu framework]
+Frontend: [especifica tu framework]
+Base de datos: [especifica tu BD]
+Hosting Backend: [especifica plataforma]
+Hosting Frontend: [especifica plataforma]
+Método de Auth: [JWT/Sessions/OAuth/otro]
+
+## Síntomas Específicos del Problema
+[Describe aquí exactamente qué está fallando: usuarios no pueden hacer login, sesión se pierde, errores específicos que ves, etc.]
+
+## Instrucciones de Ejecución
+Primero haz un análisis completo y muéstrame un resumen de todos los problemas detectados antes de hacer cualquier cambio. Luego implementa todas las correcciones necesarias de forma sistemática. Finalmente proporciona instrucciones claras de deployment y configuración en producción. Todo el proceso debe ser continuo sin esperar confirmaciones intermedias a menos que encuentres algo crítico que requiera una decisión de arquitectura.

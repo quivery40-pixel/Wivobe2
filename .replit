@@ -1,0 +1,98 @@
+modules = ["nodejs-20", "web", "postgresql-16"]
+run = "npm run dev"
+hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
+
+[nix]
+channel = "stable-24_05"
+packages = ["imagemagick"]
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["npm", "run", "build"]
+run = ["npm", "run", "start"]
+
+[env]
+PORT = "5000"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[agent]
+integrations = ["javascript_log_in_with_replit:1.0.0", "javascript_database:1.0.0", "javascript_websocket:1.0.0", "javascript_openai:1.0.0", "javascript_sendgrid:1.0.0"]
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 33309
+externalPort = 4200
+
+[[ports]]
+localPort = 33813
+externalPort = 6000
+
+[[ports]]
+localPort = 33989
+externalPort = 6800
+
+[[ports]]
+localPort = 35073
+externalPort = 3003
+
+[[ports]]
+localPort = 36403
+externalPort = 8000
+
+[[ports]]
+localPort = 36555
+externalPort = 8081
+
+[[ports]]
+localPort = 36871
+externalPort = 8080
+
+[[ports]]
+localPort = 37319
+externalPort = 5000
+
+[[ports]]
+localPort = 38703
+externalPort = 3002
+
+[[ports]]
+localPort = 39871
+externalPort = 8008
+
+[[ports]]
+localPort = 43527
+externalPort = 3001
+
+[[ports]]
+localPort = 45015
+externalPort = 3000
+
+[[ports]]
+localPort = 46451
+externalPort = 5173
+
+[objectStorage]
+defaultBucketID = "replit-objstore-619b792a-d7a8-4001-824e-9377455a53c6"

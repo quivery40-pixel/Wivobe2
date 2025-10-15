@@ -1,0 +1,83 @@
+Quiero que desarrolles un portal inmobiliario en React + Node.js + MongoDB con las siguientes características:
+
+Usuarios y Autenticación
+
+Registro e inicio de sesión de usuarios con email y contraseña (JWT o similar).
+
+Roles de usuario:
+
+Propietario: publica su propiedad para que otra persona la explote mediante subarrendamiento.
+
+Inversor/Reformador: busca propiedades para reformarlas y explotarlas.
+
+Gestión de Propiedades
+
+Un propietario puede publicar una propiedad con todos sus datos:
+
+Título
+
+Dirección (ciudad, código postal, país)
+
+Superficie (m²)
+
+Número de habitaciones y baños
+
+Estado actual (para reformar, buen estado, reformado)
+
+Precio de alquiler esperado
+
+Imágenes (subida de varias fotos)
+
+Descripción detallada
+
+Posibilidad de editar o eliminar su propiedad.
+
+Cada propiedad debe estar asociada al propietario que la publicó.
+
+Exploración de Propiedades
+
+Página pública con listado de propiedades.
+
+Filtros de búsqueda (ubicación, rango de precio, superficie, estado, etc.).
+
+Vista detallada de cada propiedad con toda la información.
+
+Funcionalidad Especial (Subarrendamiento & Reforma)
+
+Propiedades exclusivas para subarrendamiento (no es compraventa normal).
+
+Opción para que un inversor interesado pueda enviar una propuesta al propietario para explotar el piso y reformarlo.
+
+Sistema de mensajería o contacto directo entre propietario e inversor.
+
+Panel de Usuario
+
+El propietario puede ver todas sus propiedades publicadas.
+
+El inversor puede guardar en favoritos las propiedades que le interesen.
+
+Historial de propuestas enviadas/recibidas.
+
+Diseño & Tecnologías
+
+Frontend: React con TailwindCSS.
+
+Backend: Node.js con Express.
+
+Base de datos: MongoDB.
+
+Autenticación: JWT.
+
+Storage: subida de imágenes a un bucket (ej. Cloudinary o almacenamiento local simulado).
+
+Estilo moderno, minimalista, tipo marketplace inmobiliario.
+
+Extras
+
+Validación de formularios.
+
+Responsive (móvil y escritorio).
+
+Preparado para escalar en un futuro con chat en tiempo real (socket.io).
+
+📌 Genera el código completo del proyecto (backend y frontend) con rutas, modelos y componentes necesarios para que el portal funcione.
